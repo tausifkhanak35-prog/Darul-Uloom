@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Darul Uloom Siddiqia Arabic College</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+:root{--gold:#C9A84C;--gl:#E8C97A;--gd:#9A7A30;--gn:#0D2B1E;--gm:#1A4A30;--gg:#2D6B47;--cr:#FDF8EE;--c2:#F0E8D0;--tm:#6B6B6B;--br:#D4C090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#0D2B1E;min-height:100vh;}
+#LP{display:none;min-height:100vh;background:radial-gradient(ellipse at 20% 50%,#1a5c35,#0D2B1E 55%,#061510);position:relative;overflow:hidden;align-items:center;justify-content:center;}
+#LP.on{display:flex;}
+#AP{display:none;}
+#AP.on{display:block;}
+.lbg{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M40 0l10.4 18H29.6L40 0zm0 80L29.6 62h20.8L40 80zM0 40l18-10.4V50.4L0 40zm80 0L62 50.4V29.6L80 40z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:floatOrb 8s ease-in-out infinite;pointer-events:none;}
+.o1{width:400px;height:400px;background:rgba(201,168,76,.08);top:-100px;left:-100px;}
+.o2{width:300px;height:300px;background:rgba(45,107,71,.15);bottom:-50px;right:-50px;animation-delay:-3s;}
+.ring{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 20s linear infinite;pointer-events:none;}
+.r1{width:600px;height:600px;border:1px solid rgba(201,168,76,.07);}
+.r2{width:780px;height:780px;border:1px solid rgba(201,168,76,.04);animation-direction:reverse;animation-duration:28s;}
+@keyframes floatOrb{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,-30px);}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.8;}}
+@keyframes scrollL{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.lcard{position:relative;z-index:10;background:rgba(13,43,30,.9);backdrop-filter:blur(20px);border:1px solid rgba(201,168,76,.2);border-radius:24px;padding:38px 36px;width:410px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:fadeUp .5s ease both;}
+.llogo{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(135deg,var(--gm),var(--gg));display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 13px;overflow:hidden;cursor:pointer;position:relative;flex-shrink:0;}
+.llogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;}
+.llogo-h{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);font-size:8px;color:var(--gl);text-align:center;padding:2px;}
+.lt1{font-family:'Playfair Display',serif;font-size:19px;color:var(--cr);text-align:center;margin-bottom:1px;}
+.lt2{font-family:'Playfair Display',serif;font-size:14px;color:var(--gl);text-align:center;margin-bottom:3px;}
+.lur{font-family:'Noto Nastaliq Urdu',serif;color:var(--gl);font-size:13px;text-align:center;margin-bottom:3px;direction:rtl;}
+.ltag{font-size:10px;color:rgba(255,255,255,.3);text-align:center;text-transform:uppercase;letter-spacing:.8px;margin-bottom:22px;}
+.llbl{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px;margin-top:13px;}
+.liw{position:relative;}
+.liw input{width:100%;padding:11px 13px 11px 40px;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,168,76,.2);border-radius:9px;font-size:14px;color:#fff;outline:none;font-family:'Inter',sans-serif;transition:border-color .2s;}
+.liw input:focus{border-color:var(--gold);background:rgba(255,255,255,.09);}
+.liw input::placeholder{color:rgba(255,255,255,.2);}
+.lic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5;}
+.lbtn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gd),var(--gold),var(--gl));color:var(--gn);border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;margin-top:18px;letter-spacing:.3px;transition:transform .15s;}
+.lbtn:hover{transform:translateY(-2px);}
+.lerr{color:#fc8181;font-size:11px;margin-top:9px;text-align:center;display:none;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.18);border-radius:6px;padding:6px;}
+.lhint{text-align:center;font-size:10px;color:rgba(255,255,255,.22);margin-top:11px;}
+.lhint b{color:rgba(201,168,76,.55);}
+.lscroll{position:absolute;bottom:0;left:0;right:0;height:30px;background:rgba(0,0,0,.2);border-top:1px solid rgba(201,168,76,.1);overflow:hidden;display:flex;align-items:center;z-index:5;}
+.lscroll-in{display:flex;gap:55px;white-space:nowrap;animation:scrollL 28s linear infinite;font-family:'Noto Nastaliq Urdu',serif;color:rgba(201,168,76,.32);font-size:12px;}
+.nb{background:linear-gradient(135deg,var(--gn),var(--gm));border-bottom:2px solid var(--gd);padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nb-brand{display:flex;align-items:center;gap:10px;}
+.nb-lph{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gd),var(--gold));display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--gl);overflow:hidden;cursor:pointer;flex-shrink:0;}
+.nb-lph img{width:100%;height:100%;object-fit:cover;display:none;}
+.nb-title{font-family:'Playfair Display',serif;font-size:13px;color:var(--cr);line-height:1.3;}
+.nb-title span{display:block;font-family:'Noto Nastaliq Urdu',serif;font-size:10px;color:var(--gl);}
+.nb-nav{display:flex;gap:2px;}
+.nbbtn{padding:6px 11px;border-radius:7px;border:none;background:transparent;color:rgba(255,255,255,.6);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;}
+.nbbtn:hover,.nbbtn.on{background:rgba(201,168,76,.13);color:var(--gl);}
+.nbout{padding:6px 12px;border-radius:7px;border:1px solid rgba(201,168,76,.26);background:transparent;color:var(--gl);font-size:12px;cursor:pointer;}
+.cnt{background:#f0ebe0;min-height:calc(100vh - 60px);padding:22px;}
+.sec{display:none;}
+.sec.on{display:block;}
+.wb{background:linear-gradient(135deg,var(--gn),var(--gm) 60%,var(--gg));border-radius:13px;padding:22px 28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.12);}
+.wb::after{content:'☪';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:86px;color:rgba(201,168,76,.07);}
+.wb h2{font-family:'Playfair Display',serif;font-size:19px;color:var(--cr);margin-bottom:3px;}
+.wb p{color:rgba(255,255,255,.58);font-size:12px;}
+.wb-ur{font-family:'Noto Nastaliq Urdu',serif;color:var(--gl);font-size:18px;}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:22px;}
+.scard{background:#fff;border-radius:11px;padding:17px 18px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--gold);display:flex;align-items:center;gap:11px;cursor:pointer;}
+.si{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.sn{font-size:25px;font-weight:700;color:var(--gn);line-height:1;}
+.sl{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px;}
+.shcard{background:#fff;border-radius:11px;padding:17px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:4px solid var(--gg);cursor:pointer;transition:transform .2s;}
+.shcard:hover{transform:translateY(-3px);}
+.shcard-ic{font-size:25px;margin-bottom:7px;}
+.shcard-en{font-family:'Playfair Display',serif;font-size:13px;color:var(--gn);margin-bottom:2px;}
+.shcard-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--gd);direction:rtl;}
+.shcard-ct{margin-top:9px;font-size:11px;color:var(--tm);}
+.shcard-ct b{font-size:15px;font-weight:700;color:var(--gn);}
+.fcard{background:#fff;border-radius:13px;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow:hidden;}
+.fhead{background:linear-gradient(135deg,var(--gn),var(--gm));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;}
+.fhead h2{font-family:'Playfair Display',serif;color:var(--cr);font-size:16px;}
+.fhead p{font-family:'Noto Nastaliq Urdu',serif;color:var(--gl);font-size:13px;margin-top:2px;}
+.ltog{display:flex;background:rgba(255,255,255,.1);border-radius:7px;padding:3px;gap:2px;}
+.lbln{padding:5px 12px;border-radius:5px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:transparent;color:rgba(255,255,255,.6);transition:all .2s;}
+.lbln.on{background:var(--gold);color:var(--gn);}
+.fbody{padding:24px;}
+.fsect{font-family:'Playfair Display',serif;font-size:12.5px;color:var(--gn);border-bottom:2px solid var(--gl);padding-bottom:5px;margin:20px 0 13px;display:flex;align-items:center;gap:6px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fg1{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px;}
+.ff label{display:block;font-size:10.5px;font-weight:600;color:var(--gn);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.ff input,.ff select,.ff textarea{width:100%;padding:10px 12px;border:2px solid var(--br);border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1a1a1a;outline:none;transition:border-color .2s;background:#fff;}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--gold);}
+.mban{background:linear-gradient(135deg,var(--gn),var(--gm));border-radius:9px;padding:13px 16px;margin-bottom:18px;display:flex;align-items:center;gap:13px;}
+.mban-img{width:60px;height:60px;border-radius:7px;object-fit:cover;border:2px solid var(--gold);flex-shrink:0;display:none;}
+.mban-ph{width:60px;height:60px;border-radius:7px;border:2px dashed rgba(201,168,76,.4);background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;cursor:pointer;}
+.mban-ph span{font-size:8px;color:rgba(255,255,255,.35);margin-top:1px;}
+.mban-info h3{font-family:'Playfair Display',serif;color:var(--cr);font-size:13px;}
+.mban-info p{font-family:'Noto Nastaliq Urdu',serif;color:var(--gl);font-size:12px;direction:rtl;}
+.mban-info small{color:rgba(255,255,255,.35);font-size:10px;}
+.pua{display:flex;gap:14px;margin-bottom:16px;}
+.pu{flex:1;border:2px dashed var(--br);border-radius:9px;padding:15px;text-align:center;cursor:pointer;transition:all .2s;background:var(--cr);}
+.pu:hover{border-color:var(--gold);background:var(--c2);}
+.pu-prev{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:none;margin:0 auto 6px;}
+.pu-ph{width:56px;height:56px;background:linear-gradient(135deg,var(--gn),var(--gg));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:21px;}
+.pu-lbl{font-size:11px;font-weight:600;color:var(--gn);margin-bottom:1px;}
+.pu-hint{font-size:9px;color:var(--tm);}
+.upv{background:linear-gradient(135deg,#f8f4e8,#f0ead4);border:1.5px solid var(--gl);border-radius:8px;padding:11px 14px;margin-top:10px;direction:rtl;display:none;}
+.upv h4{font-family:'Noto Nastaliq Urdu',serif;font-size:13px;color:var(--gn);margin-bottom:6px;border-bottom:1px solid var(--gl);padding-bottom:4px;}
+.upv-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.upv-f{font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:#1a1a1a;padding:4px 8px;background:rgba(255,255,255,.6);border-radius:5px;}
+.upv-f span{color:var(--tm);font-size:10px;display:block;}
+.faction{margin-top:22px;padding-top:16px;border-top:1px solid var(--c2);display:flex;gap:9px;flex-wrap:wrap;}
+.btn-g{padding:11px 22px;background:linear-gradient(135deg,var(--gn),var(--gg));color:var(--gl);border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+.btn-y{padding:11px 22px;background:linear-gradient(135deg,var(--gd),var(--gold));color:var(--gn);border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+.btn-o{padding:11px 16px;background:transparent;color:var(--tm);border:2px solid var(--br);border-radius:8px;font-size:13px;cursor:pointer;}
+.rtl .ff label,.rtl .fsect,.rtl .pu-lbl,.rtl .pu-hint{font-family:'Noto Nastaliq Urdu',serif;}
+.rtl .ff input:not([type=date]):not([type=number]),.rtl .ff select,.rtl .ff textarea{direction:rtl;font-family:'Noto Nastaliq Urdu',serif;}
+.stb{display:flex;gap:9px;margin-bottom:16px;align-items:center;flex-wrap:wrap;}
+.srch{flex:1;min-width:190px;position:relative;}
+.srch input{width:100%;padding:10px 36px;border:2px solid var(--br);border-radius:8px;font-size:13px;background:#fff;outline:none;transition:border-color .2s;}
+.srch input:focus{border-color:var(--gold);}
+.srch-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--tm);font-size:15px;}
+.ai-b{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,#6e40c9,#9b59b6);color:#fff;font-size:8px;padding:2px 5px;border-radius:20px;font-weight:700;}
+.fsel{padding:10px 11px;border:2px solid var(--br);border-radius:8px;font-size:12px;background:#fff;outline:none;cursor:pointer;}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;}
+.stc{background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid var(--c2);transition:transform .2s;}
+.stc:hover{transform:translateY(-3px);}
+.stc-h{background:linear-gradient(135deg,var(--gn),var(--gm));padding:11px;display:flex;align-items:center;gap:9px;}
+.stav{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0;}
+.stav-i{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--gg);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--cr);flex-shrink:0;}
+.stc-nm{font-family:'Playfair Display',serif;color:var(--cr);font-size:13px;margin-bottom:3px;}
+.bdg{display:inline-block;padding:2px 7px;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.35);border-radius:20px;font-size:9px;color:var(--gl);}
+.stc-b{padding:11px;}
+.ir{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--c2);font-size:11px;}
+.ir:last-child{border:none;}
+.il{color:var(--tm);}
+.iv{font-weight:600;color:#1a1a1a;text-align:right;max-width:60%;}
+.stc-ac{padding:8px 11px;display:flex;gap:5px;border-top:1px solid var(--c2);}
+.bsm{padding:5px 10px;border-radius:5px;border:none;font-size:10px;font-weight:600;cursor:pointer;}
+.bv{background:var(--gn);color:var(--cr);}
+.be{background:#e8f5e9;color:var(--gn);}
+.bp{background:var(--gold);color:var(--gn);}
+.bd{background:#fee2e2;color:#dc2626;margin-left:auto;}
+.empty{text-align:center;padding:55px 20px;color:var(--tm);grid-column:1/-1;}
+.empty-ic{font-size:46px;margin-bottom:11px;opacity:.32;}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(4px);}
+.mo.on{display:flex;}
+.md{background:#fff;border-radius:17px;max-width:620px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.28);}
+.md.wide{max-width:690px;}
+.mdh{background:linear-gradient(135deg,var(--gn),var(--gm));padding:17px 20px;display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;border-radius:17px 17px 0 0;}
+.mdt{font-family:'Playfair Display',serif;color:var(--cr);font-size:15px;}
+.mdc{background:rgba(255,255,255,.1);border:none;color:var(--cr);width:27px;height:27px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.mdc:hover{background:rgba(255,255,255,.2);}
+.mdb{padding:20px;}
+.pp{display:flex;gap:13px;margin-bottom:16px;}
+.pp-w{text-align:center;}
+.pp-w img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin:0 auto 4px;}
+.pp-in{width:82px;height:82px;border-radius:50%;border:3px solid var(--gold);background:var(--gg);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--cr);font-weight:700;margin:0 auto 4px;}
+.pp-lbl{font-size:9px;color:var(--tm);font-weight:600;text-transform:uppercase;}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pd-d{background:var(--cr);padding:8px 11px;border-radius:7px;}
+.pd-l{font-size:9px;color:var(--tm);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;}
+.pd-v{font-size:12px;font-weight:600;color:#1a1a1a;}
+.pd-vur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-size:12px;color:var(--gn);}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.ef label{display:block;font-size:10px;font-weight:600;color:var(--gn);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.ef input,.ef select,.ef textarea{width:100%;padding:9px 11px;border:2px solid var(--br);border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+.ef input:focus,.ef select:focus,.ef textarea:focus{border-color:var(--gold);}
+.esec{font-size:11px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.7px;margin:13px 0 7px;border-bottom:1px solid var(--c2);padding-bottom:4px;}
+.trbox{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:1.5px solid #90caf9;border-radius:8px;padding:11px 14px;margin-top:11px;}
+.trbox h4{font-size:12px;font-weight:700;color:#1565c0;margin-bottom:7px;}
+.trbox p{font-size:11px;color:#1565c0;margin-bottom:7px;}
+.trbox select{width:100%;padding:9px;border:1.5px solid #90caf9;border-radius:6px;font-size:13px;outline:none;background:#fff;}
+.btn-upd{padding:10px 22px;background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--gn);color:var(--cr);padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 4px 20px rgba(0,0,0,.2);border-left:4px solid var(--gold);transform:translateY(100px);opacity:0;transition:all .3s;z-index:9999;max-width:280px;}
+.toast.on{transform:translateY(0);opacity:1;}
+#slip{position:fixed;left:-9999px;top:0;width:794px;background:#fff;}
+@media(max-width:768px){.cnt{padding:11px;}.fg2,.eg{grid-template-columns:1fr;}.pua{flex-direction:column;}.nb-nav{display:none;}.pd{grid-column:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="LP" class="on">
+  <div class="lbg"></div>
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div id="stars" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
+  <div class="lcard">
+    <div class="llogo" id="llg" onclick="document.getElementById('mi0').click()">
+      <img id="llg-img"/><span id="llg-em">🕌</span>
+      <div class="llogo-h">Tap to upload</div>
+    </div>
+    <input type="file" id="mi0" accept="image/*" style="display:none;" onchange="setMI(this)"/>
+    <div class="lt1">Darul Uloom Siddiqia</div>
+    <div class="lt2">Arabic College</div>
+    <div class="lur">دارالعلوم صدیقیہ عربک کالج</div>
+    <div class="ltag">Student Management System · Mysuru</div>
+    <label class="llbl">Username</label>
+    <div class="liw"><span class="lic">👤</span><input type="text" id="lu" placeholder="Enter username" autocomplete="off"/></div>
+    <label class="llbl">Password</label>
+    <div class="liw"><span class="lic">🔒</span><input type="password" id="lp" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="lbtn" onclick="doLogin()">✦ Login · لاگ ان</button>
+    <div class="lerr" id="lerr">❌ Galat username ya password</div>
+    <div class="lhint">Default: <b>admin</b> / <b>admin123</b></div>
+  </div>
+  <div class="lscroll">
+    <div class="lscroll-in">
+      <span>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span><span>دارالعلوم صدیقیہ عربک کالج · میسورو</span>
+      <span>طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span><span>اَلْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِینَ</span>
+      <span>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span><span>دارالعلوم صدیقیہ عربک کالج · میسورو</span>
+      <span>طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span><span>اَلْحَمْدُ لِلّٰہِ رَبِّ الْعَالَمِینَ</span>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="AP">
+  <nav class="nb">
+    <div class="nb-brand">
+      <div class="nb-lph" onclick="document.getElementById('mi1').click()">
+        <img id="nb-img"/><span id="nb-em">🕌</span>
+      </div>
+      <input type="file" id="mi1" accept="image/*" style="display:none;" onchange="setMI(this)"/>
+      <div class="nb-title">Darul Uloom Siddiqia Arabic College<span>دارالعلوم صدیقیہ عربک کالج</span></div>
+    </div>
+    <div class="nb-nav">
+      <button class="nbbtn on" id="nbD" onclick="goSec('D')">📊 Dashboard</button>
+      <button class="nbbtn" id="nbA" onclick="goSec('A')">📝 Naya Daakhila</button>
+      <button class="nbbtn" id="nbS" onclick="goSec('S')">👥 Talaaba</button>
+    </div>
+    <button class="nbout" onclick="doLogout()">⬅ Logout</button>
+  </nav>
+  <div class="cnt">
+
+    <!-- DASHBOARD -->
+    <div id="secD" class="sec on">
+      <div class="wb">
+        <div><h2>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</h2><p>Darul Uloom Siddiqia Arabic College · Mysuru · Student Management System</p></div>
+        <div class="wb-ur">اَلْحَمْدُ لِلّٰہ</div>
+      </div>
+      <div class="sg" id="sg"></div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:15px;color:#0D2B1E;margin-bottom:11px;">📚 Shobajaat / شعبہ جات</h3>
+      <div class="shg" id="shg"></div>
+    </div>
+
+    <!-- ADMISSION FORM -->
+    <div id="secA" class="sec">
+      <div class="fcard">
+        <div class="fhead">
+          <div><h2>Naya Daakhila — New Admission</h2><p>نئے طالب علم کا داخلہ فارم</p></div>
+          <div class="ltog">
+            <button class="lbln on" id="btnEn" onclick="setLang('en')">English</button>
+            <button class="lbln" id="btnUr" onclick="setLang('ur')">اردو</button>
+          </div>
+        </div>
+        <div class="fbody" id="fbody">
+
+          <!-- Madresa banner -->
+          <div class="mban">
+            <img id="fmi" class="mban-img"/>
+            <div class="mban-ph" id="fmph" onclick="document.getElementById('mi2').click()">🕌<span>Upload</span></div>
+            <input type="file" id="mi2" accept="image/*" style="display:none;" onchange="setMI(this)"/>
+            <div class="mban-info">
+              <h3>Darul Uloom Siddiqia Arabic College</h3>
+              <p>دارالعلوم صدیقیہ عربک کالج</p>
+              <small>Mysuru, Karnataka · نظامِ داخلہ</small>
+            </div>
+          </div>
+
+          <!-- PHOTO SECTION -->
+          <input type="file" id="iSP" accept="image/*" style="display:none;" onchange="prevPh(this,'pSP','phSP')"/>
+          <input type="file" id="iPP" accept="image/*" style="display:none;" onchange="prevPh(this,'pPP','phPP')"/>
+          <div class="fsect">📷 <span data-en="Student &amp; Parent Photos" data-ur="طالب علم اور والدین کی تصاویر">Student &amp; Parent Photos</span></div>
+          <div class="pua">
+            <div class="pu" onclick="trigUp('iSP')">
+              <img id="pSP" class="pu-prev"/>
+              <div id="phSP" class="pu-ph">👦</div>
+              <div class="pu-lbl" data-en="Student Photo" data-ur="طالب علم کی تصویر">Student Photo</div>
+              <div class="pu-hint" data-en="Click to upload" data-ur="اپ لوڈ کریں">Click to upload</div>
+            </div>
+            <div class="pu" onclick="trigUp('iPP')">
+              <img id="pPP" class="pu-prev"/>
+              <div id="phPP" class="pu-ph">👨</div>
+              <div class="pu-lbl" data-en="Parent / Guardian Photo" data-ur="والدین / سرپرست کی تصویر">Parent / Guardian Photo</div>
+              <div class="pu-hint" data-en="Click to upload" data-ur="اپ لوڈ کریں">Click to upload</div>
+            </div>
+          </div>
+
+          <!-- STUDENT INFO -->
+          <div class="fsect">🎓 <span data-en="Student Information" data-ur="طالب علم کی معلومات">Student Information</span></div>
+          <div class="fg2">
+            <div class="ff"><label data-en="Student Full Name *" data-ur="طالب علم کا پورا نام *">Student Full Name *</label><input type="text" id="fNm" placeholder="Enter full name" oninput="urduPrev()"/></div>
+            <div class="ff"><label data-en="Date of Birth" data-ur="تاریخ پیدائش">Date of Birth</label><input type="date" id="fDob"/></div>
+          </div>
+          <div class="fg2">
+            <div class="ff"><label data-en="Age (Years)" data-ur="عمر (سال)">Age (Years)</label><input type="number" id="fAge" placeholder="e.g. 10" min="1" max="70" oninput="urduPrev()"/></div>
+            <div class="ff"><label data-en="Shoba / Course *" data-ur="شعبہ / کورس *">Shoba / Course *</label><select id="fCrs" onchange="urduPrev()"><option value="">-- Select Shoba --</option></select></div>
+          </div>
+          <div class="fg1">
+            <div class="ff"><label data-en="Admission Date" data-ur="تاریخ داخلہ">Admission Date</label><input type="date" id="fAdt" style="max-width:240px;"/></div>
+          </div>
+
+          <!-- PARENT INFO -->
+          <div class="fsect">👨‍👩‍👦 <span data-en="Parent / Guardian Information" data-ur="والدین / سرپرست کی معلومات">Parent / Guardian Information</span></div>
+          <div class="fg2">
+            <div class="ff"><label data-en="Father's Name *" data-ur="والد کا نام *">Father's Name *</label><input type="text" id="fFat" placeholder="Father's full name" oninput="urduPrev()"/></div>
+            <div class="ff"><label data-en="Mother's Name" data-ur="والدہ کا نام">Mother's Name</label><input type="text" id="fMot" placeholder="Mother's full name"/></div>
+          </div>
+          <div class="fg2">
+            <div class="ff"><label data-en="Guardian Name" data-ur="سرپرست کا نام">Guardian Name</label><input type="text" id="fGrd" placeholder="If different from father"/></div>
+            <div class="ff"><label data-en="Relation" data-ur="رشتہ">Relation</label>
+              <select id="fRel"><option value="Father">Father / والد</option><option value="Mother">Mother / والدہ</option><option value="Guardian">Guardian / سرپرست</option><option value="Uncle">Uncle / چچا</option><option value="Other">Other / دیگر</option></select>
+            </div>
+          </div>
+
+          <!-- CONTACT -->
+          <div class="fsect">📞 <span data-en="Contact Details" data-ur="رابطہ کی تفصیل">Contact Details</span></div>
+          <div class="fg2">
+            <div class="ff"><label data-en="Primary Contact *" data-ur="بنیادی رابطہ نمبر *">Primary Contact *</label><input type="tel" id="fPh1" placeholder="+91 XXXXX XXXXX" oninput="urduPrev()"/></div>
+            <div class="ff"><label data-en="Alternate Contact" data-ur="متبادل رابطہ نمبر">Alternate Contact</label><input type="tel" id="fPh2" placeholder="+91 XXXXX XXXXX"/></div>
+          </div>
+          <div class="fg1">
+            <div class="ff"><label data-en="Full Address *" data-ur="مکمل پتہ *">Full Address *</label><textarea id="fAdr" rows="3" placeholder="House No., Street, Area, City, PIN" oninput="urduPrev()"></textarea></div>
+          </div>
+          <div class="fg1">
+            <div class="ff"><label data-en="Additional Notes" data-ur="اضافی نوٹ">Additional Notes</label><textarea id="fNot" rows="2" placeholder="Any notes..."></textarea></div>
+          </div>
+
+          <!-- URDU PREVIEW -->
+          <div class="upv" id="upvBox">
+            <h4>📋 اردو میں تفصیل (خودکار)</h4>
+            <div class="upv-g" id="upvGrid"></div>
+          </div>
+
+          <!-- BUTTONS — nothing wrapping them -->
+          <div class="faction">
+            <button type="button" class="btn-g" id="btnSave">💾 Save Admission</button>
+            <button type="button" class="btn-y" id="btnPDF">🖨️ Save &amp; Print PDF</button>
+            <button type="button" class="btn-o" id="btnReset">↺ Reset</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENTS -->
+    <div id="secS" class="sec">
+      <div class="stb">
+        <div class="srch">
+          <span class="srch-ic">🔍</span>
+          <input type="text" id="srchQ" placeholder="Search name, father, admission no..." oninput="renderSt()"/>
+          <div class="ai-b">AI</div>
+        </div>
+        <select class="fsel" id="filSh" onchange="renderSt()"><option value="">All Shobajaat</option></select>
+      </div>
+      <div class="stg" id="stg"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="mo" id="moV">
+  <div class="md">
+    <div class="mdh">
+      <div><div class="mdt" id="moV-nm">—</div><div style="font-size:11px;color:var(--gl);margin-top:2px;" id="moV-sh"></div></div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button class="bsm be" onclick="editFromView()">✏️ Edit</button>
+        <button class="bsm bp" onclick="pdfCur()">🖨️ PDF</button>
+        <button class="mdc" onclick="closeMo('moV')">✕</button>
+      </div>
+    </div>
+    <div class="mdb" id="moV-b"></div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="mo" id="moE">
+  <div class="md wide">
+    <div class="mdh">
+      <div><div class="mdt">✏️ Edit Student Record</div><div style="font-size:11px;color:var(--gl);margin-top:2px;">طالب علم کی تفصیل تبدیل کریں</div></div>
+      <button class="mdc" onclick="closeMo('moE')">✕</button>
+    </div>
+    <div class="mdb">
+      <div class="eg">
+        <div class="ef" style="grid-column:1/-1"><div class="esec">👤 Student Info</div></div>
+        <div class="ef"><label>Student Name *</label><input type="text" id="eNm"/></div>
+        <div class="ef"><label>Date of Birth</label><input type="date" id="eDob"/></div>
+        <div class="ef"><label>Age</label><input type="number" id="eAge" min="1" max="70"/></div>
+        <div class="ef"><label>Admission Date</label><input type="date" id="eAdt"/></div>
+        <div class="ef" style="grid-column:1/-1"><div class="esec">👨‍👩‍👦 Parent / Guardian</div></div>
+        <div class="ef"><label>Father's Name *</label><input type="text" id="eFat"/></div>
+        <div class="ef"><label>Mother's Name</label><input type="text" id="eMot"/></div>
+        <div class="ef"><label>Guardian Name</label><input type="text" id="eGrd"/></div>
+        <div class="ef"><label>Relation</label><select id="eRel"><option value="Father">Father / والد</option><option value="Mother">Mother / والدہ</option><option value="Guardian">Guardian / سرپرست</option><option value="Uncle">Uncle / چچا</option><option value="Other">Other</option></select></div>
+        <div class="ef" style="grid-column:1/-1"><div class="esec">📞 Contact</div></div>
+        <div class="ef"><label>Primary Phone *</label><input type="tel" id="ePh1"/></div>
+        <div class="ef"><label>Alternate Phone</label><input type="tel" id="ePh2"/></div>
+        <div class="ef" style="grid-column:1/-1"><label>Address *</label><textarea id="eAdr" rows="3"></textarea></div>
+        <div class="ef" style="grid-column:1/-1"><label>Notes</label><textarea id="eNot" rows="2"></textarea></div>
+      </div>
+      <div class="trbox">
+        <h4>🔄 Shoba Transfer — شعبہ تبدیل کریں</h4>
+        <p>Agar talib-e-ilm ka shoba change karna ho:</p>
+        <select id="eCrs"></select>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-upd" onclick="doUpdate()">✅ Update Record</button>
+        <button class="btn-o" onclick="closeMo('moE')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="slip"></div>
+
+<script>
+var ADMIN={u:'admin',p:'admin123'};
+var SH=[
+  {id:'deeniyat', en:'Shobe Deeniyat',                        ur:'شعبہ دینیات',                      ic:'☪️',cl:'#1A4A30'},
+  {id:'hifz',     en:'Shobe Hifz',                            ur:'شعبہ حفظ',                         ic:'📖',cl:'#0D2B1E'},
+  {id:'aalimiyat',en:'Shobe Aalimiyat (with Modern Ed.)',      ur:'شعبہ عالمیت (جدید تعلیم)',         ic:'🎓',cl:'#2D5016'},
+  {id:'urdu_anjm',en:'Urdu Anjuman — Haflatul Asdiqa',        ur:'اردو انجمن — حفلۃ الاصدقاء',       ic:'✍️',cl:'#4A2800'},
+  {id:'arab_nadi',en:'Arabic Anjuman — Al Nadi Al Arabi',     ur:'عربی انجمن — النادی العربی',        ic:'🌙',cl:'#2B1A4A'}
+];
+var UMAP={
+  'Muhammad':'محمد','Mohammad':'محمد','Ahmed':'احمد','Ahmad':'احمد','Ali':'علی',
+  'Hassan':'حسن','Hussain':'حسین','Abdullah':'عبداللہ','Abdul':'عبد','Rahman':'رحمن',
+  'Umar':'عمر','Omar':'عمر','Khalid':'خالد','Tariq':'طارق','Bilal':'بلال',
+  'Yusuf':'یوسف','Ibrahim':'ابراہیم','Ismail':'اسماعیل','Zaid':'زید',
+  'Sufyan':'سفیان','Nouman':'نعمان','Noman':'نعمان','Owais':'اویس',
+  'Haris':'حارث','Saad':'سعد','Siddiq':'صدیق','Farooq':'فاروق',
+  'Asif':'اصف','Tausif':'تاؤسیف','Tasina':'تاسینا','Banu':'بانو',
+  'Khan':'خان','Sheikh':'شیخ','Syed':'سید','Patel':'پٹیل',
+  'Mysore':'میسور','Mysuru':'میسورو','Karnataka':'کرناٹکا',
+  'House':'مکان','Street':'گلی','Road':'روڈ','Nagar':'نگر','Colony':'کالونی',
+  'Near':'قریب','Masjid':'مسجد'
+};
+
+var lang='en',curId=null,mImgData=null;
+/* photo src cache — key=inputId, value=dataURL */
+var photoCache={iSP:null,iPP:null};
+
+function G(id){return document.getElementById(id);}
+function V(id){var e=G(id);return e?e.value.trim():'';}
+function getAll(){try{return JSON.parse(localStorage.getItem('dusc4')||'[]');}catch(e){return[];}}
+function setAll(a){localStorage.setItem('dusc4',JSON.stringify(a));}
+function getSh(id){for(var i=0;i<SH.length;i++)if(SH[i].id===id)return SH[i];return null;}
+function toUr(txt){
+  if(!txt||!txt.trim())return '—';
+  return txt.split(/\s+/).map(function(w){
+    var c=w.replace(/[.,،؛:]/g,'');
+    var cap=c.charAt(0).toUpperCase()+c.slice(1).toLowerCase();
+    return UMAP[c]||UMAP[cap]||w;
+  }).join(' ');
+}
+function toast(msg,t){
+  var e=G('toast');e.textContent=msg;
+  e.style.borderLeftColor=(t==='e')?'#e53e3e':'#C9A84C';
+  e.classList.add('on');
+  setTimeout(function(){e.classList.remove('on');},3200);
+}
+
+/* ── INIT ── */
+window.onload=function(){
+  /* stars */
+  var sc=G('stars');
+  for(var i=0;i<30;i++){
+    var s=document.createElement('div');
+    s.style.cssText='position:absolute;border-radius:50%;background:#E8C97A;width:'+(Math.random()*2+1)+'px;height:'+(Math.random()*2+1)+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;animation:twinkle '+(2+Math.random()*3)+'s '+(Math.random()*3)+'s ease-in-out infinite;';
+    sc.appendChild(s);
+  }
+  G('fAdt').value=new Date().toISOString().split('T')[0];
+  for(var j=0;j<SH.length;j++){
+    var sh=SH[j];
+    ['fCrs','eCrs','filSh'].forEach(function(id){
+      var sel=G(id);if(!sel)return;
+      var o=document.createElement('option');
+      o.value=sh.id;
+      o.textContent=(id==='filSh')?sh.en:(sh.en+' / '+sh.ur);
+      sel.appendChild(o);
+    });
+  }
+  var mi=localStorage.getItem('dusc4_mi');
+  if(mi)applyMI(mi);
+
+  /* BUTTON LISTENERS — attached here, not inline onclick */
+  G('btnSave').addEventListener('click',function(){doSave(false);});
+  G('btnPDF').addEventListener('click',function(){doSave(true);});
+  G('btnReset').addEventListener('click',function(){resetF();});
+
+  renderDB();
+};
+
+/* ── MADRESA IMAGE ── */
+var _uOpen=false;
+function trigUp(id){
+  if(_uOpen)return;_uOpen=true;
+  G(id).click();
+  setTimeout(function(){_uOpen=false;},700);
+}
+function setMI(inp){
+  if(!inp.files||!inp.files[0])return;
+  var r=new FileReader();
+  r.onload=function(e){applyMI(e.target.result);localStorage.setItem('dusc4_mi',e.target.result);};
+  r.readAsDataURL(inp.files[0]);
+}
+function applyMI(src){
+  mImgData=src;
+  var li=G('llg-img');li.src=src;li.style.display='block';G('llg-em').style.display='none';
+  var ni=G('nb-img');ni.src=src;ni.style.display='block';G('nb-em').style.display='none';
+  var fi=G('fmi');fi.src=src;fi.style.display='block';G('fmph').style.display='none';
+}
+
+/* ── AUTH ── */
+function doLogin(){
+  var u=V('lu'),p=G('lp').value;
+  if(u===ADMIN.u&&p===ADMIN.p){
+    G('LP').classList.remove('on');G('AP').style.display='block';
+    G('lerr').style.display='none';
+  }else{
+    G('lerr').style.display='block';G('lp').value='';
+  }
+}
+function doLogout(){
+  G('AP').style.display='none';G('LP').classList.add('on');
+  G('lu').value='';G('lp').value='';
+}
+
+/* ── NAV ── */
+function goSec(s){
+  ['D','A','S'].forEach(function(x){
+    G('sec'+x).classList.toggle('on',x===s);
+    G('nb'+x).classList.toggle('on',x===s);
+  });
+  if(s==='S')renderSt();
+  if(s==='D')renderDB();
+}
+
+/* ── LANGUAGE ── */
+function setLang(l){
+  lang=l;
+  G('fbody').classList.toggle('rtl',l==='ur');
+  G('btnEn').classList.toggle('on',l==='en');
+  G('btnUr').classList.toggle('on',l==='ur');
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    el.textContent=(l==='ur')?el.getAttribute('data-ur'):el.getAttribute('data-en');
+  });
+  if(l==='ur')urduPrev();else G('upvBox').style.display='none';
+}
+
+/* ── URDU PREVIEW ── */
+function urduPrev(){
+  if(lang!=='ur'){G('upvBox').style.display='none';return;}
+  var nm=V('fNm'),ft=V('fFat');
+  if(!nm&&!ft){G('upvBox').style.display='none';return;}
+  G('upvBox').style.display='block';
+  var sh=getSh(V('fCrs'));
+  var fields=[
+    {l:'نام',v:toUr(nm)},{l:'عمر',v:(V('fAge')||'—')+' سال'},
+    {l:'والد',v:toUr(ft)},{l:'والدہ',v:toUr(V('fMot'))},
+    {l:'رابطہ',v:V('fPh1')||'—'},{l:'شعبہ',v:sh?sh.ur:'—'},
+    {l:'پتہ',v:toUr(V('fAdr'))}
+  ];
+  var h='';
+  fields.forEach(function(f){h+='<div class="upv-f"><span>'+f.l+'</span>'+f.v+'</div>';});
+  G('upvGrid').innerHTML=h;
+}
+
+/* ── PHOTO PREVIEW ── */
+function prevPh(inp,pId,phId){
+  if(!inp.files||!inp.files[0])return;
+  var r=new FileReader();
+  r.onload=function(e){
+    var p=G(pId);p.src=e.target.result;p.style.display='block';
+    G(phId).style.display='none';
+    /* cache the dataURL so doSave can read it synchronously */
+    var inputId=inp.id;
+    photoCache[inputId]=e.target.result;
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+
+/* ── SAVE — fully synchronous, no Promise, no async ── */
+function doSave(withPDF){
+  var nm=V('fNm'),crs=V('fCrs'),ph1=V('fPh1'),adr=V('fAdr'),fat=V('fFat');
+  if(!nm||!crs||!ph1||!adr||!fat){
+    toast('❌ Zaroori fields (*) bharna zaroori hai','e');return;
+  }
+  var sh=getSh(crs);
+  var std={
+    id:Date.now().toString(),
+    admNo:'DUSC-'+new Date().getFullYear()+'-'+Math.floor(Math.random()*9000+1000),
+    nm:nm,   nmUr:toUr(nm),
+    crs:crs,
+    dob:V('fDob'),age:V('fAge'),adt:V('fAdt'),
+    fat:fat, fatUr:toUr(fat),
+    mot:V('fMot'),motUr:toUr(V('fMot')),
+    grd:V('fGrd'),rel:V('fRel'),
+    ph1:ph1,ph2:V('fPh2'),
+    adr:adr,adrUr:toUr(adr),
+    not:V('fNot'),
+    sP:photoCache['iSP']||null,
+    pP:photoCache['iPP']||null,
+    hist:[{sh:crs,shUr:sh?sh.ur:'',dt:V('fAdt')}]
+  };
+  var arr=getAll();arr.push(std);setAll(arr);
+  renderDB();
+  toast('✅ Daakhila kamyabi se ho gaya! — '+std.admNo);
+  clearF();
+  if(withPDF)makePDF(std);
+}
+
+/* ── RESET ── */
+function clearF(){
+  ['fNm','fDob','fAge','fFat','fMot','fGrd','fPh1','fPh2','fAdr','fNot'].forEach(function(id){G(id).value='';});
+  G('fCrs').value='';G('fRel').value='Father';
+  G('fAdt').value=new Date().toISOString().split('T')[0];
+  ['pSP','pPP'].forEach(function(id){var p=G(id);p.style.display='none';p.src='';});
+  G('phSP').style.display='flex';G('phPP').style.display='flex';
+  G('iSP').value='';G('iPP').value='';
+  photoCache={iSP:null,iPP:null};
+  G('upvBox').style.display='none';
+}
+function resetF(){clearF();toast('🔄 Form reset ho gaya');}
+
+/* ── DASHBOARD ── */
+function renderDB(){
+  var all=getAll();
+  var today=new Date().toISOString().split('T')[0];
+  var tc=0;all.forEach(function(s){if(s.adt===today)tc++;});
+  G('sg').innerHTML=
+    '<div class="scard"><div class="si" style="background:#e8f5e9;">👥</div><div><div class="sn">'+all.length+'</div><div class="sl">Total Talaaba</div></div></div>'+
+    '<div class="scard"><div class="si" style="background:#fff8e1;">📝</div><div><div class="sn">'+tc+'</div><div class="sl">Aaj ke Daakhile</div></div></div>'+
+    '<div class="scard"><div class="si" style="background:#f3e5f5;">📚</div><div><div class="sn">'+SH.length+'</div><div class="sl">Shobajaat</div></div></div>'+
+    '<div class="scard" onclick="goSec(\'A\')" style="cursor:pointer;"><div class="si" style="background:#e8f5e9;">➕</div><div><div class="sn">+</div><div class="sl">Naya Daakhila</div></div></div>';
+  var h='';
+  SH.forEach(function(sh){
+    var cnt=0;all.forEach(function(s){if(s.crs===sh.id)cnt++;});
+    h+='<div class="shcard" onclick="filterGo(\''+sh.id+'\')" style="border-top-color:'+sh.cl+'">'+
+      '<div class="shcard-ic">'+sh.ic+'</div><div class="shcard-en">'+sh.en+'</div>'+
+      '<div class="shcard-ur">'+sh.ur+'</div><div class="shcard-ct"><b>'+cnt+'</b> Talaaba</div></div>';
+  });
+  G('shg').innerHTML=h;
+}
+function filterGo(id){G('filSh').value=id;goSec('S');}
+
+/* ── SMART SEARCH ── */
+function fuzzy(str,q){
+  str=str.toLowerCase();q=q.toLowerCase();
+  if(str.indexOf(q)!==-1)return true;
+  var si=0;
+  for(var i=0;i<q.length;i++){
+    var found=false;
+    while(si<str.length){if(str[si]===q[i]){found=true;si++;break;}si++;}
+    if(!found)return false;
+  }
+  return true;
+}
+
+/* ── STUDENTS LIST ── */
+function renderSt(){
+  var all=getAll();
+  var q=G('srchQ').value.trim(),shF=V('filSh');
+  var filtered=all.filter(function(s){
+    return (!shF||s.crs===shF)&&(!q||fuzzy([s.nm,s.fat||'',s.admNo||'',s.ph1||''].join(' '),q));
+  });
+  if(!filtered.length){
+    G('stg').innerHTML='<div class="empty"><div class="empty-ic">📭</div><h3>Koi talib-e-ilm nahi mila</h3><p>Search query badlein ya naya daakhila karein</p></div>';return;
+  }
+  var h='';
+  filtered.forEach(function(s){
+    var sh=getSh(s.crs);
+    var init=s.nm.split(' ').slice(0,2).map(function(n){return n.charAt(0).toUpperCase();}).join('');
+    var av=s.sP?'<img src="'+s.sP+'" class="stav">':'<div class="stav-i">'+init+'</div>';
+    h+='<div class="stc">'+
+      '<div class="stc-h">'+av+'<div><div class="stc-nm">'+s.nm+'</div><div class="bdg">'+(sh?sh.ic+' '+sh.en:'—')+'</div></div></div>'+
+      '<div class="stc-b">'+
+        '<div class="ir"><span class="il">Walid</span><span class="iv">'+s.fat+'</span></div>'+
+        '<div class="ir"><span class="il">Phone</span><span class="iv">'+s.ph1+'</span></div>'+
+        '<div class="ir"><span class="il">Umar</span><span class="iv">'+(s.age||'—')+' saal</span></div>'+
+        '<div class="ir"><span class="il">Adm. No.</span><span class="iv">'+(s.admNo||'—')+'</span></div>'+
+      '</div>'+
+      '<div class="stc-ac">'+
+        '<button class="bsm bv" onclick="openView(\''+s.id+'\')">👁 View</button>'+
+        '<button class="bsm be" onclick="openEdit(\''+s.id+'\')">✏️ Edit</button>'+
+        '<button class="bsm bp" onclick="makePDF(getS(\''+s.id+'\'))">🖨️</button>'+
+        '<button class="bsm bd" onclick="delS(\''+s.id+'\')">🗑️</button>'+
+      '</div></div>';
+  });
+  G('stg').innerHTML=h;
+}
+function getS(id){var all=getAll();for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
+function delS(id){
+  if(!confirm('Is talib-e-ilm ka record delete karna chahte hain?'))return;
+  setAll(getAll().filter(function(s){return s.id!==id;}));
+  renderSt();renderDB();toast('🗑️ Record delete ho gaya');
+}
+
+/* ── VIEW MODAL ── */
+function openView(id){
+  var s=getS(id);if(!s)return;curId=id;
+  var sh=getSh(s.crs);
+  G('moV-nm').textContent=s.nm;
+  G('moV-sh').textContent=sh?sh.ic+' '+sh.en+' / '+sh.ur:'—';
+  var init=s.nm.split(' ').slice(0,2).map(function(n){return n.charAt(0).toUpperCase();}).join('');
+  var sP=s.sP?'<img src="'+s.sP+'">':'<div class="pp-in">'+init+'</div>';
+  var pP=s.pP?'<img src="'+s.pP+'">':'<div class="pp-in" style="background:var(--gm);">👨</div>';
+  var hist='';
+  if(s.hist&&s.hist.length>1){var hs=s.hist.map(function(h){return h.shUr||h.sh;});hist='<div class="pd-d" style="grid-column:1/-1"><div class="pd-l">Shoba History</div><div class="pd-v" style="font-size:12px;">'+hs.join(' → ')+'</div></div>';}
+  G('moV-b').innerHTML=
+    '<div class="pp"><div class="pp-w">'+sP+'<div class="pp-lbl">Talib-e-Ilm</div></div><div class="pp-w">'+pP+'<div class="pp-lbl">Walid</div></div></div>'+
+    '<div class="pd">'+
+    '<div class="pd-d"><div class="pd-l">Adm. No.</div><div class="pd-v">'+(s.admNo||'—')+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Adm. Date</div><div class="pd-v">'+(s.adt||'—')+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Name</div><div class="pd-v">'+s.nm+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">نام</div><div class="pd-vur">'+(s.nmUr||toUr(s.nm))+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Age</div><div class="pd-v">'+(s.age||'—')+' saal</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Shoba</div><div class="pd-v">'+(sh?sh.en:'—')+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Father</div><div class="pd-v">'+s.fat+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">والد</div><div class="pd-vur">'+(s.fatUr||toUr(s.fat))+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Mother</div><div class="pd-v">'+(s.mot||'—')+'</div></div>'+
+    '<div class="pd-d"><div class="pd-l">Phone</div><div class="pd-v">'+s.ph1+'</div></div>'+
+    '<div class="pd-d" style="grid-column:1/-1"><div class="pd-l">Address</div><div class="pd-v">'+s.adr+'</div></div>'+
+    '<div class="pd-d" style="grid-column:1/-1"><div class="pd-l">پتہ</div><div class="pd-vur">'+(s.adrUr||toUr(s.adr))+'</div></div>'+
+    hist+'</div>';
+  G('moV').classList.add('on');
+}
+function editFromView(){closeMo('moV');openEdit(curId);}
+function pdfCur(){if(curId)makePDF(getS(curId));}
+
+/* ── EDIT MODAL ── */
+function openEdit(id){
+  var s=getS(id);if(!s)return;curId=id;
+  G('eNm').value=s.nm;G('eDob').value=s.dob||'';G('eAge').value=s.age||'';G('eAdt').value=s.adt||'';
+  G('eFat').value=s.fat;G('eMot').value=s.mot||'';G('eGrd').value=s.grd||'';G('eRel').value=s.rel||'Father';
+  G('ePh1').value=s.ph1;G('ePh2').value=s.ph2||'';G('eAdr').value=s.adr;G('eNot').value=s.not||'';
+  G('eCrs').value=s.crs;G('moE').classList.add('on');
+}
+function doUpdate(){
+  var nm=G('eNm').value.trim(),fat=G('eFat').value.trim(),ph1=G('ePh1').value.trim(),adr=G('eAdr').value.trim(),crs=G('eCrs').value;
+  if(!nm||!fat||!ph1||!adr||!crs){toast('❌ Zaroori fields bharna zaroori hai','e');return;}
+  var all=getAll();var idx=-1;
+  for(var i=0;i<all.length;i++)if(all[i].id===curId){idx=i;break;}
+  if(idx===-1)return;
+  var old=all[idx];
+  var hist=old.hist||[{sh:old.crs,dt:old.adt}];
+  if(crs!==old.crs){var sh=getSh(crs);hist.push({sh:crs,shUr:sh?sh.ur:'',dt:new Date().toISOString().split('T')[0]});}
+  all[idx]={id:old.id,admNo:old.admNo,sP:old.sP,pP:old.pP,
+    nm:nm,nmUr:toUr(nm),fat:fat,fatUr:toUr(fat),
+    mot:G('eMot').value.trim(),motUr:toUr(G('eMot').value.trim()),
+    grd:G('eGrd').value.trim(),rel:G('eRel').value,
+    dob:G('eDob').value,age:G('eAge').value,adt:G('eAdt').value,
+    ph1:ph1,ph2:G('ePh2').value.trim(),adr:adr,adrUr:toUr(adr),
+    not:G('eNot').value.trim(),crs:crs,hist:hist};
+  setAll(all);closeMo('moE');renderSt();renderDB();
+  toast('✅ Record update ho gaya — '+nm);
+}
+
+function closeMo(id){G(id).classList.remove('on');}
+document.addEventListener('click',function(e){if(e.target.id==='moV')closeMo('moV');if(e.target.id==='moE')closeMo('moE');});
+
+/* ── PDF ── */
+function makePDF(s){
+  if(!s){toast('❌ Student not found','e');return;}
+  var sh=getSh(s.crs);
+  var nmUr=s.nmUr||toUr(s.nm),fatUr=s.fatUr||toUr(s.fat),motUr=s.motUr||toUr(s.mot||''),adrUr=s.adrUr||toUr(s.adr);
+  var admDt=s.adt?new Date(s.adt).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'}):'—';
+  var mLogo=mImgData?'<img src="'+mImgData+'" style="width:76px;height:76px;border-radius:8px;object-fit:cover;border:2.5px solid #C9A84C;">':'<div style="width:76px;height:76px;border-radius:8px;border:2px dashed #C9A84C;background:#f5f0e8;display:flex;align-items:center;justify-content:center;font-size:28px;">🕌</div>';
+  var sPhEl=s.sP?'<img src="'+s.sP+'" style="width:90px;height:110px;object-fit:cover;border:1.5px solid #0D2B1E;">':'<div style="width:90px;height:110px;border:1.5px dashed #aaa;background:#f9f6ee;display:flex;align-items:center;justify-content:center;font-size:11px;color:#bbb;text-align:center;font-family:serif;">تصویر<br/>طالب علم</div>';
+  var pPhEl=s.pP?'<img src="'+s.pP+'" style="width:90px;height:110px;object-fit:cover;border:1.5px solid #0D2B1E;">':'<div style="width:90px;height:110px;border:1.5px dashed #aaa;background:#f9f6ee;display:flex;align-items:center;justify-content:center;font-size:11px;color:#bbb;text-align:center;font-family:serif;">تصویر<br/>والدین</div>';
+  function row(urL,enL,enV,urV){return '<tr><td style="border:1.5px solid #c8bfa0;padding:7px 10px;background:#f7f2e6;font-size:10.5px;font-weight:700;color:#0D2B1E;width:18%;text-transform:uppercase;letter-spacing:.3px;vertical-align:middle;">'+enL+'</td><td style="border:1.5px solid #c8bfa0;padding:7px 12px;font-size:13px;color:#1a1a1a;width:34%;vertical-align:middle;line-height:1.5;">'+(enV||'—')+'</td><td style="border:1.5px solid #c8bfa0;padding:7px 10px;background:#f7f2e6;font-size:11px;font-weight:700;color:#0D2B1E;width:18%;font-family:serif;direction:rtl;text-align:center;vertical-align:middle;">'+urL+'</td><td style="border:1.5px solid #c8bfa0;padding:7px 12px;font-size:13.5px;color:#1a1a1a;width:30%;font-family:serif;direction:rtl;text-align:right;vertical-align:middle;line-height:1.7;">'+(urV||'—')+'</td></tr>';}
+  G('slip').innerHTML='<div style="width:794px;background:#fff;font-family:Arial,sans-serif;">'+
+    '<div style="background:linear-gradient(135deg,#0D2B1E,#1A4A30 55%,#2D6B47);padding:17px 25px;display:flex;align-items:center;gap:15px;">'+mLogo+
+    '<div style="flex:1;"><div style="font-size:20px;font-weight:bold;color:#E8C97A;font-family:Georgia,serif;">Darul Uloom Siddiqia Arabic College</div>'+
+    '<div style="font-size:13px;font-family:serif;color:rgba(255,255,255,.82);direction:rtl;text-align:right;margin-top:3px;">دارالعلوم صدیقیہ عربک کالج · میسورو، کرناٹکا</div>'+
+    '<div style="font-size:9.5px;color:rgba(255,255,255,.45);margin-top:2px;">Mysuru, Karnataka, India</div></div>'+
+    '<div style="text-align:right;background:rgba(0,0,0,.2);border-radius:7px;padding:9px 13px;border:1px solid rgba(201,168,76,.28);">'+
+    '<div style="font-size:8.5px;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px;">ADM. NO.</div>'+
+    '<div style="font-size:15px;font-weight:bold;color:#E8C97A;">'+(s.admNo||'—')+'</div>'+
+    '<div style="font-size:8px;color:rgba(255,255,255,.35);margin-top:3px;">'+admDt+'</div></div></div>'+
+    '<div style="background:linear-gradient(90deg,#9A7A30,#C9A84C,#E8C97A,#C9A84C,#9A7A30);padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:18px;">'+
+    '<span style="color:#0D2B1E;font-family:serif;font-size:12px;letter-spacing:1px;">✦ داخلہ فارم ✦</span>'+
+    '<span style="color:#0D2B1E;font-weight:bold;font-size:12px;letter-spacing:2.5px;">ADMISSION FORM</span>'+
+    '<span style="color:#0D2B1E;font-family:serif;font-size:12px;letter-spacing:1px;">✦ فارمِ داخلہ ✦</span></div>'+
+    '<div style="padding:15px 25px 20px;">'+
+    '<div style="text-align:center;font-family:serif;font-size:15px;color:#0D2B1E;margin-bottom:11px;letter-spacing:1px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>'+
+    '<div style="display:flex;gap:13px;margin-bottom:13px;align-items:flex-start;">'+
+    '<div style="text-align:center;">'+sPhEl+'<div style="font-size:9px;color:#666;margin-top:3px;font-family:serif;direction:rtl;">تصویر طالب علم</div><div style="font-size:8px;color:#aaa;">Student Photo</div></div>'+
+    '<div style="text-align:center;">'+pPhEl+'<div style="font-size:9px;color:#666;margin-top:3px;font-family:serif;direction:rtl;">تصویر والدین</div><div style="font-size:8px;color:#aaa;">Parent Photo</div></div>'+
+    '<div style="flex:1;background:linear-gradient(135deg,#f7f2e6,#f0e8d0);border:1.5px solid #c8bfa0;border-radius:8px;padding:11px 14px;direction:rtl;">'+
+    '<div style="font-size:9px;color:#9A7A30;letter-spacing:.5px;margin-bottom:3px;">شعبہ / SHOBA</div>'+
+    '<div style="font-size:15px;font-weight:bold;color:#0D2B1E;font-family:serif;">'+(sh?sh.ur:'—')+'</div>'+
+    '<div style="font-size:10px;color:#555;margin-top:2px;">'+(sh?sh.en:'—')+'</div>'+
+    '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #c8bfa0;">'+
+    '<div style="font-size:8.5px;color:#9A7A30;letter-spacing:.5px;">ADMISSION NO.</div>'+
+    '<div style="font-size:13px;font-weight:bold;color:#0D2B1E;">'+(s.admNo||'—')+'</div></div></div></div>'+
+    '<table style="width:100%;border-collapse:collapse;margin-bottom:11px;">'+
+    '<tr style="background:#0D2B1E;"><th style="padding:6px 10px;color:#E8C97A;font-size:9px;text-align:left;letter-spacing:1px;width:18%;">FIELD</th><th style="padding:6px 10px;color:#E8C97A;font-size:9px;text-align:left;width:34%;">ENGLISH</th><th style="padding:6px 10px;color:#E8C97A;font-size:10px;text-align:center;font-family:serif;direction:rtl;width:18%;">خانہ</th><th style="padding:6px 10px;color:#E8C97A;font-size:10px;text-align:right;font-family:serif;direction:rtl;width:30%;">اردو</th></tr>'+
+    row('طالب علم کا نام','Student Name',s.nm,nmUr)+
+    row('والد کا نام',"Father's Name",s.fat,fatUr)+
+    row('والدہ کا نام',"Mother's Name",s.mot||'—',motUr||'—')+
+    row('تاریخ پیدائش','Date of Birth',s.dob||'—','')+
+    row('عمر','Age',s.age?s.age+' Years':'—',s.age?s.age+' سال':'—')+
+    row('شعبہ','Shoba / Course',sh?sh.en:'—',sh?sh.ur:'—')+
+    row('تاریخ داخلہ','Admission Date',admDt,'')+
+    row('رابطہ نمبر','Contact No.',s.ph1,s.ph1)+
+    (s.ph2?row('متبادل رابطہ','Alternate No.',s.ph2,s.ph2):'')+
+    row('پتہ','Address',s.adr,adrUr)+
+    (s.not?row('نوٹ','Notes',s.not,''):'')+
+    '</table>'+
+    '<div style="background:#f7f2e6;border:1.5px solid #c8bfa0;border-radius:5px;padding:8px 12px;margin-bottom:11px;direction:rtl;">'+
+    '<p style="font-size:11px;color:#0D2B1E;font-family:serif;line-height:1.9;">میں اقرار کرتا ہوں کہ اوپر دی گئی تمام معلومات درست اور صحیح ہیں۔ میں ادارے کے تمام قواعد و ضوابط کی پابندی کروں گا۔</p>'+
+    '<p style="font-size:9px;color:#666;margin-top:2px;direction:ltr;">I declare that all information provided is correct and I will abide by all rules of the institution.</p></div>'+
+    '<div style="display:flex;justify-content:space-between;border-top:2px solid #C9A84C;padding-top:13px;">'+
+    '<div style="text-align:center;width:185px;"><div style="height:36px;"></div><div style="border-top:1.5px solid #333;padding-top:4px;"><div style="font-size:10px;font-weight:700;color:#0D2B1E;font-family:serif;direction:rtl;">دستخط والدین / سرپرست</div><div style="font-size:8.5px;color:#666;">Parent / Guardian Signature</div></div></div>'+
+    '<div style="text-align:center;"><div style="width:55px;height:55px;border:1px dashed #bbb;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;color:#bbb;">SEAL</span></div></div>'+
+    '<div style="text-align:center;width:185px;"><div style="height:36px;"></div><div style="border-top:1.5px solid #333;padding-top:4px;"><div style="font-size:10px;font-weight:700;color:#0D2B1E;font-family:serif;direction:rtl;">دستخط مہتمم</div><div style="font-size:8.5px;color:#666;">Signature of Mohtamim</div></div></div></div>'+
+    '<div style="text-align:center;margin-top:11px;padding-top:8px;border-top:1px dashed #e0d8c0;">'+
+    '<div style="font-size:10.5px;color:#9A7A30;font-family:serif;letter-spacing:1px;">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>'+
+    '<div style="font-size:8.5px;color:#c0b88a;margin-top:2px;">Darul Uloom Siddiqia Arabic College · Mysuru · '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'</div>'+
+    '</div></div></div>';
+  html2canvas(G('slip'),{scale:2,useCORS:true,backgroundColor:'#fff',logging:false}).then(function(canvas){
+    var jsPDF=window.jspdf.jsPDF;
+    var pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    var w=pdf.internal.pageSize.getWidth();
+    pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,w,(canvas.height*w)/canvas.width);
+    pdf.save('Daakhila_'+s.nm.replace(/\s+/g,'_')+'_'+s.admNo+'.pdf');
+    toast('📄 PDF download ho gaya!');
+  });
+}
+</script>
+</body>
+</html>
